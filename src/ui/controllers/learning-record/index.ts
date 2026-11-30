@@ -100,7 +100,7 @@ export async function downloadReport(req: express.Request, res: express.Response
 		res.setHeader('Content-Disposition', contentDisposition)
 		response.data.pipe(res)
 	} catch (e) {
-		logger.error('Error downloading learning record', e)
+		logger.error(`Error downloading learning record ${e instanceof Error ? e.message : String(e)}`)
 		if (req.path.endsWith('/js')) {
 			return res.sendStatus(500)
 		}

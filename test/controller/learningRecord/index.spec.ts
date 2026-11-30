@@ -1,9 +1,12 @@
 import {expect} from 'chai'
+import * as express from 'express'
 import * as asyncHandler from 'express-async-handler'
 import * as sinon from 'sinon'
 import {Readable} from 'stream'
 import * as request from 'supertest'
 import {client} from '../../../src/lib/service/cslService/baseConfig'
+import {User} from '../../../src/lib/model'
+import * as nunjucks from '../../../src/lib/ui/middleware/nunjucks'
 import {LearningRecordCache} from '../../../src/lib/service/cslService/cache/learningRecordCache'
 import {setCaches} from '../../../src/lib/service/cslService/cslServiceClient'
 import * as learningRecordIndex from '../../../src/ui/controllers/learning-record/index'
@@ -112,6 +115,25 @@ describe('Learning record controller tests', () => {
 		})
 
 		describe('Download report tests', () => {
+			it('renders the error page when a non-JavaScript download fails', async () => {
+				const downloadApp = express()
+				downloadApp.use((req, res, next) => {
+					req.user = new User('testUid', ['LEARNER'], 'accessToken', 'user@domain.com', '1')
+					next()
+				})
+				nunjucks.register(downloadApp)
+				downloadApp.post('/learning-record/download', asyncHandler(learningRecordIndex.downloadReport))
+				downloadApp.use((error: any, req: express.Request, res: express.Response, next: express.NextFunction) => {
+					res.status(500).render('error.njk')
+				})
+				cslServiceClientStub.makeRequestResponse.rejects(new Error('Network error'))
+
+				const response = await request(downloadApp).post('/learning-record/download')
+				expect(response.status).eql(500)
+				expect(response.text).to.contain('Sorry, there is a problem with this service')
+				expect(response.text).to.contain('Learning record')
+			})
+
 			it('Should download the report zip successfully using Content-Disposition header from upstream service', async () => {
 				const mockStream = new Readable({
 					read() {
