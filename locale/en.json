@@ -438,7 +438,7 @@
 	"Veterinary": "Veterinary",
 	"reporting": {
 		"report_download": {
-			"success_message": "Your download request is successfull. A zip file containing the CSV file is downloaded.",
+			"success_message": "Download successful. A zip file containing the CSV file has been downloaded.",
 			"error_message": "There was an error processing the download request. If the problem persists, please contact the helpdesk."
 		}
 	}
