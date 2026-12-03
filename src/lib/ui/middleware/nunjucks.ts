@@ -35,6 +35,7 @@ const partials = `${viewsRoot}/partials`
 const nunjucksEndpoints = [
 	'/courses/:courseId*',
 	'/learning-record',
+	'/learning-record/download',
 	'/',
 	'/home*',
 	'/search',
