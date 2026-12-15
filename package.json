@@ -140,7 +140,7 @@
 		"passport": "0.4.0",
 		"passport-jwt": "^4.0.1",
 		"passport-oauth2": "1.4.0",
-		"passport-saml": "0.32.1",
+		"passport-saml": "3.2.1",
 		"protobufjs": "6.8.6",
 		"qs": "^6.11.0",
 		"redis": "^2.8.0",
@@ -156,5 +156,8 @@
 		"tmp": "0.0.33",
 		"unzip": "0.1.11",
 		"winston": "3.3.3"
+	},
+	"overrides": {
+		"@xmldom/xmldom@<0.8.15": "0.8.15"
 	}
 }
