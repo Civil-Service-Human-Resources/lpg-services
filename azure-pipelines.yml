@@ -2,10 +2,10 @@ trigger:
   branches:
     include:
     - master
-    - idt-develop
-    - idt-feature-LC-*
-    - idt-release-v*
-    - idt-hotfix-v*
+    - develop
+    - feature/LC-*
+    - release/*
+    - hotfix/*
   tags:
     include:
       - '*'
